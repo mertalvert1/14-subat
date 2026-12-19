@@ -244,9 +244,7 @@
   #bouquetSvg .bq-lavender {
     opacity: 0;
     transform-origin: var(--ox, 180px) var(--oy, 280px);
-    animation:
-      lavRise 1.15s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0.45s) forwards,
-      lavSway var(--sway-d, 5.5s) ease-in-out calc(var(--d, 0.45s) + 1.15s) infinite alternate;
+    animation: lavRise 1.15s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0.45s) forwards;
   }
 
   #bouquetSvg .bq-baby {
@@ -277,15 +275,6 @@
     opacity: 0;
     transform-origin: 180px 318px;
     animation: ribbonSettle 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.95s forwards;
-  }
-
-  #bouquetSvg .bq-dome-sway {
-    transform-origin: 180px 315px;
-    animation: domeBreeze 7s ease-in-out 2.2s infinite alternate;
-  }
-
-  #bouquetSvg.replaying * {
-    animation: none !important;
   }
 
   @keyframes fadeInSoft {
@@ -323,11 +312,6 @@
       opacity: 1;
       transform: translateY(0) rotate(0deg) scale(1);
     }
-  }
-
-  @keyframes lavSway {
-    from { transform: rotate(var(--sa, -1.8deg)); }
-    to { transform: rotate(var(--sb, 1.8deg)); }
   }
 
   @keyframes babyBloom {
@@ -374,58 +358,26 @@
     }
   }
 
-  @keyframes domeBreeze {
-    0% { transform: rotate(-0.7deg); }
-    100% { transform: rotate(0.7deg); }
-  }
-
   /* Kurdele üzerindeki hafif parlama geçişi */
   .ribbon-sheen {
     opacity: 0;
-    animation: sheenPass 5.5s ease-in-out 2.1s infinite;
+    animation: sheenPass 1.8s ease-in-out 1.8s forwards;
   }
 
   @keyframes sheenPass {
-    0%, 72%, 100% { opacity: 0; transform: translateX(-28px); }
-    82% { opacity: 0.42; }
-    92% { opacity: 0; transform: translateX(36px); }
+    0% { opacity: 0; transform: translateX(-28px); }
+    45% { opacity: 0.42; }
+    100% { opacity: 0; transform: translateX(36px); }
   }
 
-  /* Buket altı yazı & tekrar aç butonu */
+  /* Buket altı yazı */
   .caption {
     color: var(--ink-soft);
     font-size: 15px;
     font-style: italic;
-    margin: 6px 0 4px;
+    margin: 6px 0 18px;
     opacity: 0;
     animation: fadeInSoft 1.2s ease 1.3s forwards;
-  }
-
-  .replay-btn {
-    appearance: none;
-    border: 0;
-    background: transparent;
-    color: #9e5368;
-    font-family: var(--font-sans);
-    font-size: 13px;
-    font-weight: 500;
-    min-height: 48px;
-    padding: 10px 16px;
-    border-radius: 999px;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    margin-bottom: 14px;
-    transition: background-color 0.2s ease, color 0.2s ease;
-    -webkit-tap-highlight-color: transparent;
-    touch-action: manipulation;
-  }
-
-  .replay-btn:hover {
-    background-color: rgba(168, 66, 94, 0.08);
-    color: var(--rose-deep);
   }
 
   /* Ana buton */
@@ -1035,8 +987,8 @@
                 fill="url(#tissueBlush)" opacity="0.88"/>
         </g>
 
-        <!-- Çiçek kubbesi (hafif rüzgar hareketi) -->
-        <g class="bq-dome-sway">
+        <!-- Çiçek kubbesi -->
+        <g>
           <!-- 3. Saplar ve okaliptüs yaprakları (JS ile doldurulur) -->
           <g id="bqStemsLayer"></g>
 
@@ -1093,14 +1045,6 @@
     </div>
 
     <p class="caption">Bu çiçekler, benim en güzel çiçeğime…</p>
-
-    <button type="button" class="replay-btn" id="replayBouquet">
-      <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
-        <path d="M3 3v5h5"/>
-      </svg>
-      <span>Buketi tekrar aç</span>
-    </button>
 
     <button type="button" class="button" id="showLetter">
       <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1462,14 +1406,6 @@
 
   buildBouquet();
   buildPetals();
-
-  /* Buketi tekrar aç */
-  const bouquetSvg = document.getElementById('bouquetSvg');
-  document.getElementById('replayBouquet').addEventListener('click', () => {
-    bouquetSvg.classList.add('replaying');
-    void bouquetSvg.getBoundingClientRect();
-    bouquetSvg.classList.remove('replaying');
-  });
 
   /* -------------------------------------------
      3. MEKTUP VE 3D ZARF ETKİLEŞİMİ
